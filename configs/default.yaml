@@ -1,0 +1,54 @@
+# Default runtime configuration for CaCoKG (no secrets or absolute paths).
+seed: 2026
+budget:
+  max_expansions: 120
+  candidate_pool: 5
+  mcts_simulations: 60
+  mcts_c_puct: 1.2
+  max_hop_default: 4
+
+linking:
+  bridge_mention_prob: 0.65
+  bridge_noise_rate: 0.0
+  top_k: 3
+
+rules:
+  max_rounds: 6
+
+calibration:
+  prior_shrinkage: 0.5      # lambda_mu toward prior mean/std
+  variance_shrinkage: 0.5   # lambda_sigma for shrinkage variance
+  prototype_gate_tau: 4.0   # gate g = K / (K + tau)
+  dar_weight: 0.2           # diagonal CORAL alignment regularization
+  temp_reg: 0.05            # |log(T)| L2 regularization on support NLL
+  min_temp: 0.25
+  max_temp: 8.0
+  fusion_weight_calib: 0.45 # weight of learned calibrated value in heuristic
+
+contrastive:
+  base_dim: 256
+  proj_dim: 128
+  hash_dim: 4096
+  temperature: 0.08
+  lr: 0.05
+  epochs: 60
+  batch_size: 64
+  hard_negatives_per_query: 2
+  fusion_weight_edge: 0.35  # edge reranking contribution to heuristic
+
+factcheck:
+  min_intent_sim: -0.15     # cosine threshold in contrastive space for relation intent
+  min_anchor_overlap: 0.25  # char bigram overlap for bridge name grounding
+
+llm:
+  enabled: false
+  backend: simulator        # simulator | openai
+  model: deepseek-chat
+  base_url: https://api.deepseek.com
+  temperature: 0.0
+  max_tokens: 200
+  timeout_seconds: 30
+  sim_hallucination_rate: 0.0
+  sim_noise_std: 0.15
+  max_calls_per_query: 24
+  cache_size: 50000

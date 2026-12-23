@@ -1,0 +1,59 @@
+# Reproducible experiment grid (train/val/test roles are strictly separated).
+seeds: [2026, 2027, 2028]
+kg_fetch:
+  subfield_ids: ["1702", "1706", "1710", "1712", "1709"]
+  pages_per_subfield: 3
+  per_page: 50
+  from_year: 2015
+  max_papers: 1200
+  max_cited_targets: 300
+
+qa:
+  train_ratio: 0.6
+  val_ratio: 0.2
+  test_ratio: 0.2
+  max_gold_answers: 50
+  max_items_per_pattern: 140
+  source_patterns: [T1, T2, T3, T4, T5, T6, T7, T8]
+  target_fewshot_patterns: [T9, T10]
+
+regimes:
+  main_methods:
+    - bfs
+    - mcts
+    - hand_astar
+    - ga_astar
+    - ga_astar_pool
+    - ga_astar_soft
+    - ml_astar_pool
+    - naive_fusion_astar
+    - caco_ablation_no_calib
+    - caco_ablation_no_contrastive
+    - caco_ablation_no_factcheck
+    - caco_full
+  link_noise_rates: [0.0, 0.2, 0.4, 0.7]
+  sim_hallucination_rates: [0.0, 0.2, 0.4, 0.6]
+  fewshot_shots: [2, 4, 8, 16]
+  budgets: [30, 60, 120, 200]
+  main_link_noise: 0.3
+  main_sim_hallucination: 0.35
+  main_fewshot_shot: 8
+
+live_llm:
+  kg_subset_size: 120
+  rag_test_per_lang: 40
+  rag_languages: [th, hi, ar, vi]
+  rag_train_per_lang: 90
+  rag_candidate_k: 50
+  rag_top_k: 3
+  max_extra_calls_for_judge: 0
+  spend_cap_cny: 4.5
+
+rag:
+  contrastive_epochs: 80
+  contrastive_temperature: 0.07
+  contrastive_lr: 0.05
+  rerank_topn: 50
+  lexical_weight: 0.25
+  factcheck_min_overlap: 0.15
+  factcheck_min_sim: 0.02

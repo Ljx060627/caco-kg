@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "caco-kg"
+version = "1.0.0"
+description = "Calibration-and-contrastive knowledge graph multi-hop reasoning with hallucination suppression"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Ljx060627" }]
+keywords = ["knowledge-graph", "multi-hop-reasoning", "contrastive-learning", "few-shot", "hallucination-suppression"]
+dependencies = [
+    "numpy>=1.26,<3",
+    "Flask>=3.0,<4",
+    "requests>=2.31,<3",
+    "PyYAML>=6.0,<7",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0,<9",
+    "pytest-cov>=5.0,<7",
+    "ruff>=0.6,<1",
+]
+exp = [
+    "matplotlib>=3.8,<4",
+]
+
+[project.scripts]
+caco-kg = "caco_kg.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"caco_kg.server" = ["static/*.html", "static/*.js", "static/*.css"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+extend-exclude = [".venv", "runs", "results", "data"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
+
+[tool.coverage.run]
+source = ["caco_kg"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false

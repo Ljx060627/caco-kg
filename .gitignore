@@ -1,0 +1,38 @@
+# Python environments and bytecode
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Tool caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# Local environment secrets
+.env
+.env.local
+
+# Raw and processed data (download scripts and small samples are provided)
+data/raw/
+data/processed/
+data/cache/
+
+# Runtime experiment outputs and large artifacts
+runs/
+outputs/
+artifacts/
+
+# OS and IDE files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
