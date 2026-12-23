@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CaCoKG · 知识图谱多跳推理与幻觉抑制实验平台</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-badge">C</div>
+      <div>
+        <h1>CaCoKG 多跳推理与幻觉抑制实验平台</h1>
+        <p>特征校准 · 对比关系意图编码 · 门控混合搜索 · 事实一致性校验与自修正闭环</p>
+      </div>
+    </div>
+    <nav class="nav-tabs">
+      <button class="nav-tab active" data-tab="interactive">交互推理对抗</button>
+      <button class="nav-tab" data-tab="dashboard">实验结果看板</button>
+      <button class="nav-tab" data-tab="method">方法与架构</button>
+    </nav>
+    <div class="stat-pills" id="topStats">
+      <span class="pill-stat">知识图谱加载中…</span>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Tab 1: Interactive -->
+    <section id="tab-interactive" class="tab-panel active">
+      <div class="preset-row" id="presetRow">
+        <div class="empty-note">正在加载典型演示预设…</div>
+      </div>
+
+      <div class="main-split">
+        <aside class="panel">
+          <h3>查询与对抗参数 <span style="font-size:11px;color:#64748b;font-weight:500;">KGQA 实时推理</span></h3>
+          <div class="form-group">
+            <label>起始实体（图谱真实节点）</label>
+            <input type="text" id="startNameInput" readonly style="background:#f1f5f9;font-weight:600;" />
+          </div>
+          <div class="form-group">
+            <label>问题文本（中文自然语言）</label>
+            <textarea id="questionInput"></textarea>
+          </div>
+          <div class="form-group">
+            <label>显式提及的桥实体（可修改模拟误提及）</label>
+            <input type="text" id="bridgeInput" />
+          </div>
+          <div class="form-row-2 form-group">
+            <div>
+              <label>目标推理跳数 L</label>
+              <select id="hopSelect">
+                <option value="2">2 跳</option>
+                <option value="3" selected>3 跳</option>
+                <option value="4">4 跳</option>
+              </select>
+            </div>
+            <div>
+              <label>目标答案类型</label>
+              <select id="answerTypeSelect">
+                <option value="Venue">Venue 出版处</option>
+                <option value="Country">Country 国家</option>
+                <option value="Institution">Institution 机构</option>
+                <option value="Topic">Topic 主题</option>
+                <option value="Subfield">Subfield 子领域</option>
+                <option value="Field">Field 学科领域</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <div class="slider-row">
+              <span>实体链接噪声率</span>
+              <span class="slider-val" id="noiseVal">0%</span>
+            </div>
+            <input type="range" id="noiseSlider" min="0" max="100" value="0" step="5" />
+          </div>
+          <div class="form-group">
+            <div class="slider-row">
+              <span>大模型模拟幻觉率 p_hall</span>
+              <span class="slider-val" id="hallVal">0%</span>
+            </div>
+            <input type="range" id="hallSlider" min="0" max="100" value="0" step="5" />
+          </div>
+          <div class="form-group">
+            <label>参与对比的方法（勾选 1–6 个）</label>
+            <div class="chips" id="methodChips"></div>
+          </div>
+          <label class="check-line">
+            <input type="checkbox" id="showRefCheck" checked /> 显示测试集参考答案（仅用于结果核对）
+          </label>
+          <button class="btn btn-primary" id="runBtn">▶ 开始多方法对比推理</button>
+          <button class="btn btn-secondary" id="randomBtn">🎲 随机抽取测试集真实题目</button>
+        </aside>
+
+        <div>
+          <div class="summary-banner" id="summaryBanner">
+            <span>点击上方预设场景或“开始多方法对比推理”，观察不同方法在噪声与幻觉干扰下的表现差异。</span>
+          </div>
+          <div class="cards-grid cols-3" id="methodCards"></div>
+
+          <div class="bottom-split">
+            <div class="panel">
+              <h3>
+                <span id="graphTitle">知识子图与证据链可视化</span>
+                <span style="font-size:12px;color:#64748b;font-weight:500;">点击上方方法卡片切换视图</span>
+              </h3>
+              <div class="legend" id="typeLegend"></div>
+              <div class="graph-wrap">
+                <svg id="graphSvg" viewBox="0 0 980 400" preserveAspectRatio="xMidYMid meet"></svg>
+              </div>
+            </div>
+            <div class="panel">
+              <h3><span id="logTitle">候选池事实校验与自修正日志</span></h3>
+              <div class="log-list" id="checkLogs">
+                <div class="empty-note">运行推理后展示候选证据链的四重校验结果</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 2: Dashboard -->
+    <section id="tab-dashboard" class="tab-panel">
+      <div class="summary-banner">
+        <span><b>离线可复现实验汇总</b>（KG 由 scripts/run_experiments.py、RAG 由 scripts/run_offline_rag.py 真实运行生成于 results/；模型引导与文本生成为参数公开的受控模拟，未调用外部付费 API）</span>
+        <button class="btn btn-secondary" style="width:auto;margin:0;padding:6px 12px;" onclick="loadDashboard(true)">刷新数据</button>
+      </div>
+      <div id="dashboardContent">
+        <div class="empty-note">点击切换到本页时自动加载实验结果。</div>
+      </div>
+    </section>
+
+    <!-- Tab 3: Method -->
+    <section id="tab-method" class="tab-panel">
+      <div class="panel" style="margin-bottom:16px;">
+        <h3>统一研究主线：五次课堂报告凝练的一条递进研究链</h3>
+        <p style="margin:0 0 8px;color:#475569;font-size:13px;">
+          围绕“开放域多跳推理在<b>上游锚点不可靠、启发式押注过拟合、大模型软引导带幻觉</b>条件下如何保持可信证据链”这一核心问题，五次课堂报告分别提供表示底座、搜索与逻辑引擎经验、组合启发基线与失败证据、小样本校准机制教训、以及对比检索与事实校验闭环方法，最终在 CaCoKG 中合成为一个统一问题—方法—验证闭环。
+        </p>
+        <div class="chain-grid">
+          <div class="chain-card">
+            <h5>报告1 · 知识表示底座</h5>
+            <p>变电设备 KG、本体与产生式规则。提供 RDF 三元组、领域类型约束与规则物化机制；局限：纯符号规则依赖干净输入。</p>
+          </div>
+          <div class="chain-card">
+            <h5>报告2 · 启发式选择存亡</h5>
+            <p>一阶逻辑归结与安全推理（本人负责归结引擎与切片）。朴素归结 6 秒膨胀至 3.6~4.1 万子句超时，而“最轻子句优先”仅 45ms/294 子句——启发式选择决定多跳搜索存亡。</p>
+          </div>
+          <div class="chain-card">
+            <h5>报告3 · 多跳组合搜索</h5>
+            <p>A*/MCTS + GA 优化启发 + LLM 打分。干净下 GA-A* 准确率 100%、扩展 3.0；但 GA 把权重押在锚点特征（0.94），桥错链即退化，幻觉软引导使扩展 +22%。</p>
+          </div>
+          <div class="chain-card">
+            <h5>报告4 · 小样本校准教训</h5>
+            <p>朴素支持集 BN 使 ECE 从 0.038 恶化至 0.361，逐类协方差使 5-shot 跌至 39.85%；收缩与门控策略才稳定提升。本文把该机制迁移到路径价值特征与分数校准。</p>
+          </div>
+          <div class="chain-card">
+            <h5>报告5 · 对比检索与纠偏</h5>
+            <p>双语对比编码器、正负对比重排过滤噪声、事实一致性校验输出幻觉提示并引导模型修正。本文在 KG 路径与低资源 XQuAD 两条战线真实落地并闭环验证。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>CaCoKG 系统架构与推理闭环</h3>
+        <div class="arch-flow">
+          <div class="arch-box">
+            <h4>① 知识表示与规则底座（真实 OpenAlex 学术图谱，CC0）</h4>
+            <p>8 类实体（Paper/Author/Institution/Country/Venue/Topic/Subfield/Field）、10 类可遍历关系；RDFS domain/range 约束与 owl:inverseOf 物化（wrote、cited_by）并记录 provenance；产生式规则前向链辅助审计与冲突消解。</p>
+          </div>
+          <div class="arch-arrow">↓</div>
+          <div class="arch-box">
+            <h4>② 上游输入建模：实体链接（可控噪声） + 对比关系意图编码（InfoNCE）</h4>
+            <p>实体链接器给出带噪桥候选；两塔对比编码器以对比损失对齐问题意图与关系语义短语，并挖掘同域混淆关系作为难负样本，输出关系意图特征 f5（对实体错链不敏感）。</p>
+          </div>
+          <div class="arch-arrow">↓</div>
+          <div class="arch-box">
+            <h4>③ 小样本校准与鲁棒 GA 启发融合的 A* 候选池搜索</h4>
+            <p>收缩均值方差校准（FMC）+ 对角 CORAL 对齐正则（DAR）+ 交叉验证门控的原型自适应（PAU）与温度缩放，防止小样本协方差/原型过拟合；多条件鲁棒 GA 限制锚点权重集中；大模型评分经指数分歧门控 ω=exp(−β·max(0,|f7−e|−0.25)) 平滑降权后融合，A* 收集 Top-K 候选路径。</p>
+          </div>
+          <div class="arch-arrow">↓</div>
+          <div class="arch-box">
+            <h4>④ 四重独立事实一致性校验与反馈驱动的自修正闭环</h4>
+            <p>独立比对：边真实存在（不盲信上游链接 ID）、跳数与终点类型匹配、关系意图一致、问题原文桥名在路径节点中真实出现（字符二元组重合度）。通过则输出带溯源证据链答案；未通过则生成“幻觉/不一致反馈”，触发单次自修正（去除不可信锚点、上调对比意图权重、二次预算内重搜并用同一严格阈值复检）；仍失败则给出可解释拒答而非强行猜答案。</p>
+          </div>
+          <div class="arch-arrow">↔</div>
+          <div class="arch-box">
+            <h4>⑤ 低资源文本问答旁路验证（XQuAD 四语言 · 离线受控模拟）</h4>
+            <p>同一套“对比编码 → 对比重排过滤 → 事实一致性校验 → 幻觉提示引导二次修正 → 复检/拒答”机制直接迁移到中文、泰语、越南语、阿拉伯语 XQuAD 问答；生成端注入参数公开的离线受控模拟器（未修改 RAGPipeline 主流程、零外部 API），对比 B0 闭卷、B1 单语基础检索、B3 冻结双语编码、M1 对比编码、M2 重排过滤与 M3 完整闭环。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
