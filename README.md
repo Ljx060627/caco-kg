@@ -36,6 +36,34 @@ pipe = CaCoKGPipeline(kg, CaCoKGConfig(max_expansions=120))
 
 Full benchmark scripts, REST API and web visualization are organized in the repository's feature modules. All default experiments run offline without any paid LLM API.
 
+## REST API and Interactive Web UI
+
+Start the local Flask server (defaults to offline simulator guidance, `enable_live_llm=False`):
+
+```bash
+# Prepare processed KG and benchmark first (see data/README.md), or pass --kg-path / --results-dir
+caco-kg serve --kg-path data/processed/kg.json --benchmark-path data/processed/benchmark.json --results-dir results
+# Or run as a module on 127.0.0.1:5055:
+python -m caco_kg.server.app --port 5055
+```
+
+Open `http://127.0.0.1:5055/` in a browser. The vanilla HTML/CSS/JS frontend has three tabs:
+
+1. **交互推理对抗**: presets from the held-out test split, sliders for link-noise rate and simulated hallucination rate, multi-method comparison cards, highlighted SVG subgraph evidence chains, and candidate verification / self-correction logs.
+2. **实验结果看板**: loads reproducible summary JSON files from `results/` (main comparisons, ablations, noise/hallucination curves, few-shot ECE calibration, and offline XQuAD RAG tables). All results shown are produced by offline controlled simulations without external paid LLM API calls.
+3. **方法与架构**: explains how the five classroom reports map onto the CaCoKG closed loop.
+
+### Main REST Endpoints
+
+| Method | Path | Description |
+| --- | --- | --- |
+| GET | `/api/health` | Server status, KG entity/edge counts, artifact load state, `live_llm_available` |
+| GET | `/api/presets` | Curated demonstration presets from the test split |
+| GET | `/api/sample` | Random held-out test query |
+| POST | `/api/query` | Run 1–6 selected methods and return answers, paths, traces, candidate checks and subgraphs |
+| GET | `/api/experiments` | Aggregated offline experiment summary JSON files |
+| GET | `/api/graph_stats` | KG statistics and a small sample subgraph |
+
 ## Tests and Code Quality
 
 ```bash
