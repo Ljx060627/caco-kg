@@ -36,3 +36,7 @@ artifacts/
 Thumbs.db
 .idea/
 .vscode/
+
+# Formal curated result summaries ARE tracked; exclude local binaries/dumps
+results/model_artifacts.npz
+results/pilot_real.json
