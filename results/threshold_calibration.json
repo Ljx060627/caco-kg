@@ -1,0 +1,64 @@
+{
+  "selected_min_intent_sim": -0.05,
+  "selection_rule": "maximize Youden's J on validation candidate paths with val gold-path recall >= 0.90",
+  "n_val_positive_paths": 191,
+  "n_val_negative_paths": 10,
+  "pos_mean_intent_sim": 0.5324,
+  "neg_mean_intent_sim": 0.2606,
+  "grid": [
+    {
+      "thr": -0.2,
+      "TPR": 1.0,
+      "FPR": 1.0,
+      "J": 0.0
+    },
+    {
+      "thr": -0.15,
+      "TPR": 1.0,
+      "FPR": 1.0,
+      "J": 0.0
+    },
+    {
+      "thr": -0.1,
+      "TPR": 1.0,
+      "FPR": 1.0,
+      "J": 0.0
+    },
+    {
+      "thr": -0.05,
+      "TPR": 1.0,
+      "FPR": 0.7,
+      "J": 0.3
+    },
+    {
+      "thr": 0.0,
+      "TPR": 1.0,
+      "FPR": 0.7,
+      "J": 0.3
+    },
+    {
+      "thr": 0.05,
+      "TPR": 1.0,
+      "FPR": 0.7,
+      "J": 0.3
+    },
+    {
+      "thr": 0.1,
+      "TPR": 1.0,
+      "FPR": 0.7,
+      "J": 0.3
+    },
+    {
+      "thr": 0.15,
+      "TPR": 0.9895,
+      "FPR": 0.7,
+      "J": 0.2895
+    },
+    {
+      "thr": 0.2,
+      "TPR": 0.9581,
+      "FPR": 0.7,
+      "J": 0.2581
+    }
+  ]
+}

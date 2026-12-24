@@ -539,7 +539,7 @@ def make_offline_rag_figures(res_dir: Path) -> None:
             rx - w / 2,
             [retr[m]["P_hit@5"] for m in r_order],
             w,
-            label="跨语言 P 语命中@5",
+            label="平行英文证据 P_hit@5",
             color="#10b981",
         )
         axes[0].bar(

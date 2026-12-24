@@ -1,0 +1,105 @@
+{
+  "selected_factcheck_min_overlap": 0.8,
+  "criterion": "Youden's J = TPR - FPR on training-split spans (never test)",
+  "n_positive_pairs": 392,
+  "n_negative_pairs": 386,
+  "pos_mean_overlap": 1.0,
+  "neg_mean_overlap": 0.1493,
+  "grid": [
+    {
+      "thr": 0.05,
+      "TPR": 1.0,
+      "FPR": 0.4275
+    },
+    {
+      "thr": 0.1,
+      "TPR": 1.0,
+      "FPR": 0.4249
+    },
+    {
+      "thr": 0.15,
+      "TPR": 1.0,
+      "FPR": 0.4016
+    },
+    {
+      "thr": 0.2,
+      "TPR": 1.0,
+      "FPR": 0.3575
+    },
+    {
+      "thr": 0.25,
+      "TPR": 1.0,
+      "FPR": 0.3264
+    },
+    {
+      "thr": 0.3,
+      "TPR": 1.0,
+      "FPR": 0.2332
+    },
+    {
+      "thr": 0.35,
+      "TPR": 1.0,
+      "FPR": 0.1399
+    },
+    {
+      "thr": 0.4,
+      "TPR": 1.0,
+      "FPR": 0.1347
+    },
+    {
+      "thr": 0.45,
+      "TPR": 1.0,
+      "FPR": 0.1218
+    },
+    {
+      "thr": 0.5,
+      "TPR": 1.0,
+      "FPR": 0.1218
+    },
+    {
+      "thr": 0.55,
+      "TPR": 1.0,
+      "FPR": 0.0389
+    },
+    {
+      "thr": 0.6,
+      "TPR": 1.0,
+      "FPR": 0.0337
+    },
+    {
+      "thr": 0.65,
+      "TPR": 1.0,
+      "FPR": 0.0311
+    },
+    {
+      "thr": 0.7,
+      "TPR": 1.0,
+      "FPR": 0.0181
+    },
+    {
+      "thr": 0.75,
+      "TPR": 1.0,
+      "FPR": 0.0181
+    },
+    {
+      "thr": 0.8,
+      "TPR": 1.0,
+      "FPR": 0.0104
+    },
+    {
+      "thr": 0.85,
+      "TPR": 1.0,
+      "FPR": 0.0104
+    },
+    {
+      "thr": 0.9,
+      "TPR": 1.0,
+      "FPR": 0.0104
+    },
+    {
+      "thr": 0.95,
+      "TPR": 1.0,
+      "FPR": 0.0104
+    }
+  ]
+}

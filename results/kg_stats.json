@@ -1,0 +1,42 @@
+{
+  "num_entities": 6828,
+  "num_edges": 27289,
+  "num_inferred_edges": 9228,
+  "entities_by_type": {
+    "Author": 3682,
+    "Country": 69,
+    "Field": 20,
+    "Institution": 1135,
+    "Paper": 1048,
+    "Subfield": 92,
+    "Topic": 308,
+    "Venue": 474
+  },
+  "edges_by_relation": {
+    "affiliated_with": 4174,
+    "authored_by": 4282,
+    "cited_by": 4946,
+    "cites": 4946,
+    "has_topic": 2096,
+    "in_field": 92,
+    "in_subfield": 308,
+    "located_in": 1135,
+    "published_in": 1028,
+    "wrote": 4282
+  },
+  "citation_edges": 4946,
+  "rdfs_materialization": {
+    "type_assertions_added": 7248,
+    "inverse_edges_added": 9228,
+    "traversable_inverse_edges_added": 9228
+  },
+  "rule_inference_audit": {
+    "rounds": 1,
+    "total_fired": 8764,
+    "num_new_auxiliary_facts": 8085,
+    "elapsed_ms": 210.08,
+    "note": "Auxiliary rule facts stored outside hop traversal to prevent hop shortcuts"
+  },
+  "avg_out_degree": 3.996631517281781,
+  "max_out_degree": 94
+}

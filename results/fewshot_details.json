@@ -1,0 +1,188 @@
+{
+  "ece_grid": {
+    "2": {
+      "none": 0.1567,
+      "support_bn": 0.2587,
+      "sample_cov": 0.3093,
+      "shrink": 0.1439,
+      "caco_full": 0.1567
+    },
+    "4": {
+      "none": 0.1567,
+      "support_bn": 0.247,
+      "sample_cov": 0.2332,
+      "shrink": 0.14,
+      "caco_full": 0.1368
+    },
+    "8": {
+      "none": 0.1567,
+      "support_bn": 0.2912,
+      "sample_cov": 0.2266,
+      "shrink": 0.1516,
+      "caco_full": 0.1333
+    },
+    "16": {
+      "none": 0.1567,
+      "support_bn": 0.2362,
+      "sample_cov": 0.2373,
+      "shrink": 0.1989,
+      "caco_full": 0.143
+    }
+  },
+  "details": {
+    "2": {
+      "none": {
+        "ECE_mean": 0.1567,
+        "ECE_std": 0.0,
+        "AUC_mean": 0.7854,
+        "SearchAcc_mean": 0.8085,
+        "SearchHR_mean": 0.1206
+      },
+      "support_bn": {
+        "ECE_mean": 0.2587,
+        "ECE_std": 0.0148,
+        "AUC_mean": 0.7539,
+        "SearchAcc_mean": 0.8298,
+        "SearchHR_mean": 0.1348
+      },
+      "sample_cov": {
+        "ECE_mean": 0.3093,
+        "ECE_std": 0.0437,
+        "AUC_mean": 0.7029,
+        "SearchAcc_mean": 0.688,
+        "SearchHR_mean": 0.156
+      },
+      "shrink": {
+        "ECE_mean": 0.1439,
+        "ECE_std": 0.0078,
+        "AUC_mean": 0.7842,
+        "SearchAcc_mean": 0.7943,
+        "SearchHR_mean": 0.1277
+      },
+      "caco_full": {
+        "ECE_mean": 0.1567,
+        "ECE_std": 0.0,
+        "AUC_mean": 0.7854,
+        "SearchAcc_mean": 0.8085,
+        "SearchHR_mean": 0.1206
+      },
+      "caco_selected_mode_example": "temperature_only"
+    },
+    "4": {
+      "none": {
+        "ECE_mean": 0.1567,
+        "ECE_std": 0.0,
+        "AUC_mean": 0.7854,
+        "SearchAcc_mean": 0.8085,
+        "SearchHR_mean": 0.1206
+      },
+      "support_bn": {
+        "ECE_mean": 0.247,
+        "ECE_std": 0.0086,
+        "AUC_mean": 0.7724,
+        "SearchAcc_mean": 0.7943,
+        "SearchHR_mean": 0.1702
+      },
+      "sample_cov": {
+        "ECE_mean": 0.2332,
+        "ECE_std": 0.0044,
+        "AUC_mean": 0.6529,
+        "SearchAcc_mean": 0.766,
+        "SearchHR_mean": 0.2128
+      },
+      "shrink": {
+        "ECE_mean": 0.14,
+        "ECE_std": 0.0091,
+        "AUC_mean": 0.7834,
+        "SearchAcc_mean": 0.7872,
+        "SearchHR_mean": 0.1489
+      },
+      "caco_full": {
+        "ECE_mean": 0.1368,
+        "ECE_std": 0.0261,
+        "AUC_mean": 0.8043,
+        "SearchAcc_mean": 0.8085,
+        "SearchHR_mean": 0.1418
+      },
+      "caco_selected_mode_example": "shrink_dar_temp"
+    },
+    "8": {
+      "none": {
+        "ECE_mean": 0.1567,
+        "ECE_std": 0.0,
+        "AUC_mean": 0.7854,
+        "SearchAcc_mean": 0.8085,
+        "SearchHR_mean": 0.1206
+      },
+      "support_bn": {
+        "ECE_mean": 0.2912,
+        "ECE_std": 0.078,
+        "AUC_mean": 0.7445,
+        "SearchAcc_mean": 0.8298,
+        "SearchHR_mean": 0.156
+      },
+      "sample_cov": {
+        "ECE_mean": 0.2266,
+        "ECE_std": 0.0119,
+        "AUC_mean": 0.6955,
+        "SearchAcc_mean": 0.8014,
+        "SearchHR_mean": 0.1702
+      },
+      "shrink": {
+        "ECE_mean": 0.1516,
+        "ECE_std": 0.0112,
+        "AUC_mean": 0.7857,
+        "SearchAcc_mean": 0.8369,
+        "SearchHR_mean": 0.1631
+      },
+      "caco_full": {
+        "ECE_mean": 0.1333,
+        "ECE_std": 0.0331,
+        "AUC_mean": 0.7942,
+        "SearchAcc_mean": 0.8156,
+        "SearchHR_mean": 0.1277
+      },
+      "caco_selected_mode_example": "full_proto_temp"
+    },
+    "16": {
+      "none": {
+        "ECE_mean": 0.1567,
+        "ECE_std": 0.0,
+        "AUC_mean": 0.7854,
+        "SearchAcc_mean": 0.8085,
+        "SearchHR_mean": 0.1206
+      },
+      "support_bn": {
+        "ECE_mean": 0.2362,
+        "ECE_std": 0.0123,
+        "AUC_mean": 0.7851,
+        "SearchAcc_mean": 0.8085,
+        "SearchHR_mean": 0.1702
+      },
+      "sample_cov": {
+        "ECE_mean": 0.2373,
+        "ECE_std": 0.0012,
+        "AUC_mean": 0.6922,
+        "SearchAcc_mean": 0.8369,
+        "SearchHR_mean": 0.1489
+      },
+      "shrink": {
+        "ECE_mean": 0.1989,
+        "ECE_std": 0.0122,
+        "AUC_mean": 0.785,
+        "SearchAcc_mean": 0.8794,
+        "SearchHR_mean": 0.1206
+      },
+      "caco_full": {
+        "ECE_mean": 0.143,
+        "ECE_std": 0.0194,
+        "AUC_mean": 0.7858,
+        "SearchAcc_mean": 0.8156,
+        "SearchHR_mean": 0.1419
+      },
+      "caco_selected_mode_example": "temperature_only"
+    }
+  },
+  "n_test_transitions": 6404,
+  "n_search_items": 47
+}

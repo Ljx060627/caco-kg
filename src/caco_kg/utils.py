@@ -36,12 +36,17 @@ def stable_hash(text: str, mod: int) -> int:
 
 
 def normalize_text(text: str) -> str:
-    """Lowercase, strip punctuation/symbols, and collapse whitespace."""
+    """Lowercase, strip punctuation/symbols, and collapse whitespace.
+
+    Keep Unicode combining marks (category ``M`` such as Thai vowel/tone marks and
+    Arabic harakat) attached to their base letters instead of replacing them with
+    spaces, which would otherwise split words apart and corrupt BM25/F1/factcheck.
+    """
     text = unicodedata.normalize("NFKC", text or "").lower()
     chars = []
     for ch in text:
         cat = unicodedata.category(ch)
-        if cat.startswith(("L", "N")) or ch.isspace():
+        if cat.startswith(("L", "N", "M")) or ch.isspace():
             chars.append(ch)
         else:
             chars.append(" ")
@@ -49,7 +54,10 @@ def normalize_text(text: str) -> str:
 
 
 def word_tokens(text: str) -> list[str]:
-    """Unicode-aware tokenization: alphanumeric runs (Latin/Thai/Arabic/Indic) pl"""
+    """Unicode-aware tokenization: alphanumeric runs plus CJK characters.
+
+    Combining marks stay attached to their preceding base character.
+    """
     norm = normalize_text(text)
     tokens: list[str] = []
     buf: list[str] = []
@@ -59,7 +67,7 @@ def word_tokens(text: str) -> list[str]:
                 tokens.append("".join(buf))
                 buf = []
             tokens.append(ch)
-        elif ch.isalnum():
+        elif ch.isalnum() or unicodedata.category(ch).startswith("M"):
             buf.append(ch)
         else:
             if buf:

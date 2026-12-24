@@ -1,0 +1,17 @@
+{
+  "completed_at_utc": "2026-12-23T15:24:53.955675+00:00",
+  "total_elapsed_sec": 946.3,
+  "seeds": [
+    2026,
+    2027,
+    2028
+  ],
+  "quick_mode": false,
+  "n_benchmark_total": 1400,
+  "split_sizes": {
+    "train": 831,
+    "val": 286,
+    "test": 283
+  },
+  "no_entity_leakage": true
+}

@@ -1,4 +1,4 @@
-"""Hashed text representation and two-tower contrastive semantic encoder (pure Nu"""
+"""Hashed text representation and two-tower contrastive encoder (pure NumPy)."""
 
 from __future__ import annotations
 
@@ -17,9 +17,17 @@ class TextHasher:
         if dim < 8:
             raise ValueError("hash dimension must be >= 8")
         self.dim = dim
+        self._vec_cache: dict[str, np.ndarray] = {}
 
     def encode(self, text: str) -> np.ndarray:
-        """Map ``text`` to a dense ``float32`` vector of length ``dim``."""
+        """Map ``text`` to a dense ``float32`` vector of length ``dim`` (copied).
+
+        Deterministic text->vector mapping; vectors are memoized on this instance
+        and copied on return so callers can never mutate cached state.
+        """
+        cached = self._vec_cache.get(text)
+        if cached is not None:
+            return cached.copy()
         vec = np.zeros(self.dim, dtype=np.float32)
         weights: dict[int, float] = {}
         for tok in word_tokens(text):
@@ -35,7 +43,10 @@ class TextHasher:
         norm = float(np.linalg.norm(vec))
         if norm > 0.0:
             vec /= norm
-        return vec
+        if len(self._vec_cache) >= 80000:
+            self._vec_cache.clear()
+        self._vec_cache[text] = vec
+        return vec.copy()
 
     def encode_batch(self, texts: Sequence[str]) -> np.ndarray:
         """Encode a list of texts into an ``(N, dim)`` matrix."""
@@ -130,6 +141,8 @@ class ContrastiveEncoder:
         lr: float = 0.05,
         seed: int = 2026,
         verbose: bool = False,
+        mask_duplicate_positives: bool = False,
+        positive_group_ids: Sequence[int] | None = None,
     ) -> ContrastiveHistory:
         """Train ``W_q`` and ``W_d`` with Adam on contrastive InfoNCE loss.
 
@@ -149,6 +162,13 @@ class ContrastiveEncoder:
         if len(queries) != len(positive_docs):
             raise ValueError("queries and positive_docs must have equal length")
         n = len(queries)
+        if positive_group_ids is not None and len(positive_group_ids) != n:
+            raise ValueError("positive_group_ids must align with queries length")
+        pg_arr = (
+            np.asarray(positive_group_ids, dtype=np.int64)
+            if positive_group_ids is not None
+            else None
+        )
         if n == 0:
             raise ValueError("training set must not be empty")
 
@@ -210,6 +230,19 @@ class ContrastiveEncoder:
                 Ed, nd_norm = _l2_normalize_rows(Zd)
 
                 logits = (Eq @ Ed.T) / tau
+                if (pg_arr is not None or mask_duplicate_positives) and b > 1:
+                    # False-negative suppression: parallel translations sharing a
+                    # group id and exact duplicate passages are never mutual negatives.
+                    ign = np.zeros_like(logits, dtype=bool)
+                    if pg_arr is not None:
+                        same_g = pg_arr[idx][:, None] == pg_arr[idx][None, :]
+                        ign[:, :b] |= same_g
+                    if mask_duplicate_positives:
+                        pd_mat = pos_d[:, None, :]
+                        dup = np.linalg.norm(pd_mat - pos_d[None, :, :], axis=-1) < 1e-9
+                        ign[:, :b] |= dup
+                    np.fill_diagonal(ign, False)
+                    logits = np.where(ign, -1e9, logits)
                 logits -= logits.max(axis=1, keepdims=True)
                 exp_l = np.exp(logits)
                 probs = exp_l / exp_l.sum(axis=1, keepdims=True)

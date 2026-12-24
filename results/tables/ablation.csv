@@ -1,0 +1,5 @@
+﻿variant,Acc,Acc_std,HR,AbstainRate,Coverage,SelectiveAcc,Ext
+caco_full,0.9943,0.002,0.0029,0.0029,0.9971,0.9971,81.4727
+caco_ablation_no_calib,0.9943,0.002,0.0029,0.0029,0.9971,0.9971,81.5917
+caco_ablation_no_contrastive,0.9325,0.0113,0.0618,0.0057,0.9943,0.9379,83.464
+caco_ablation_no_factcheck,0.9971,0.0041,0.0029,0.0,1.0,0.9971,81.3003

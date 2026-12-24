@@ -1,0 +1,30 @@
+{
+  "2": {
+    "none": 0.1567,
+    "support_bn": 0.2587,
+    "sample_cov": 0.3093,
+    "shrink": 0.1439,
+    "caco_full": 0.1567
+  },
+  "4": {
+    "none": 0.1567,
+    "support_bn": 0.247,
+    "sample_cov": 0.2332,
+    "shrink": 0.14,
+    "caco_full": 0.1368
+  },
+  "8": {
+    "none": 0.1567,
+    "support_bn": 0.2912,
+    "sample_cov": 0.2266,
+    "shrink": 0.1516,
+    "caco_full": 0.1333
+  },
+  "16": {
+    "none": 0.1567,
+    "support_bn": 0.2362,
+    "sample_cov": 0.2373,
+    "shrink": 0.1989,
+    "caco_full": 0.143
+  }
+}
