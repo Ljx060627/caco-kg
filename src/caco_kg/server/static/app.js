@@ -664,7 +664,7 @@ function offlineRagSection(rag) {
   const rOrder = ["B1", "B3", "M1", "M2"].filter(m => retr[m]);
   if (rOrder.length) {
     html += `<h3 class="section-title">真实检索层指标（平行英文证据命中率与噪声占比）</h3>`;
-    html += `<div class="table-wrap"><table><thead><tr><th class="left">检索方案</th><th>HitRate@5</th><th>Recall@5（金标集）</th><th>Recall@20（金标集）</th><th>MRR@10</th><th>跨语言 P 语证据命中@5</th><th>Noise@5 ↓</th></tr></thead><tbody>`;
+    html += `<div class="table-wrap"><table><thead><tr><th class="left">检索方案</th><th>HitRate@5</th><th>Recall@5（金标集）</th><th>Recall@20（金标集）</th><th>MRR@10</th><th>平行英文证据 P_hit@5</th><th>Noise@5 ↓</th></tr></thead><tbody>`;
     rOrder.forEach(m => {
       const d = retr[m];
       html += `<tr class="${m === "M2" ? "highlight-row" : ""}"><td class="left">${names[m] || m}</td>` +
