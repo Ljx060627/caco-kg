@@ -144,20 +144,23 @@ class RAGPipeline:
         lr: float = 0.05,
         temperature: float = 0.07,
         seed: int = 2026,
+        cross_lingual: bool = True,
+        mask_duplicate_positives: bool = False,
     ) -> dict[str, Any]:
-        """Train shared encoder on ``(query_L, passage_L, passage_en)`` triplets.
+        """Train encoder on ``(query_L, passage_L, passage_en)`` triplets.
 
-        Each triplet produces both an in-language positive pair ``(query_L,
-        target_passage_L)``
-        and a cross-lingual bilingual pair ``(query_L, parallel_en_passage)`` so query
-        and
-        passage representations align across languages in one shared semantic space.
+        When ``cross_lingual`` is True (default), each triplet produces both an
+        in-language positive pair ``(query_L, passage_L)`` and a cross-lingual pair
+        ``(query_L, parallel_en_passage)``. When ``cross_lingual`` is False, only
+        in-language pairs ``(query_L, passage_L)`` are trained against same-topic
+        hard negatives, which avoids unaligned surface-hash cross-lingual drift.
         """
         self.encoder.temperature = temperature
         queries: list[str] = []
         docs: list[str] = []
         negs: list[list[str]] = []
         rng = random.Random(seed)
+        grp_ids: list[int] = []
 
         for idx, (q_l, doc_l, doc_en) in enumerate(train_pairs):
             hn_base = (
@@ -165,9 +168,9 @@ class RAGPipeline:
                 if hard_negative_texts and idx < len(hard_negative_texts)
                 else []
             )
+            neg_source = q_l if not cross_lingual else doc_en[:200]
             if len(hn_base) < 3:
-                # Supplement hard negatives via BM25 on English parallel passage
-                bm_hits = self.bm25.search(doc_en[:200], top_k=8)
+                bm_hits = self.bm25.search(neg_source, top_k=8)
                 hn_base.extend(
                     self.passages[i].text
                     for i, _ in bm_hits
@@ -177,15 +180,15 @@ class RAGPipeline:
             rng.shuffle(hn_base)
             neg_sample = hn_base[:4]
 
-            # Pair 1: target-language query -> target-language passage
             queries.append(q_l)
             docs.append(doc_l)
             negs.append(neg_sample)
-            # Pair 2: bilingual cross-lingual alignment (target-language query ->
-            # English parallel passage)
-            queries.append(q_l)
-            docs.append(doc_en)
-            negs.append(neg_sample)
+            grp_ids.append(idx)
+            if cross_lingual:
+                queries.append(q_l)
+                docs.append(doc_en)
+                negs.append(neg_sample)
+                grp_ids.append(idx)
 
         hist = self.encoder.train(
             queries,
@@ -195,6 +198,8 @@ class RAGPipeline:
             batch_size=64,
             lr=lr,
             seed=seed,
+            mask_duplicate_positives=mask_duplicate_positives,
+            positive_group_ids=grp_ids,
         )
         self.con_index.build()
         return {
@@ -352,7 +357,9 @@ class RAGPipeline:
             rec["elapsed_ms"] = round((time.perf_counter() - t0) * 1000.0, 2)
             return rec
 
-        retr_mode = method if method in ("bm25", "base_vec") else "contrastive"
+        retr_mode = (
+            method if method in ("bm25", "base_vec", "caco_full") else "contrastive"
+        )
         retrieved = self.retrieve(question, mode=retr_mode, top_k=self.cfg.top_k)
         use_for_draft = retrieved[: self.cfg.top_k]
         rec["retrieved"] = [
