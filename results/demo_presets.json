@@ -1,0 +1,56 @@
+[
+  {
+    "title": "① 干净环境：多跳证据链高效检索",
+    "desc": "无噪声下对比 BFS、GA-A* 与 CaCoKG 的扩展节点数与证据链质量。",
+    "qid": "T1_0039",
+    "question": "论文《A Survey on Transfer Learning》引用的论文《Multitask Learning》发表在哪个会议或期刊？",
+    "start_entity": "paper:W2165698076",
+    "start_name": "A Survey on Transfer Learning",
+    "bridge_text": "Multitask Learning",
+    "answer_type": "Venue",
+    "max_hop": 2,
+    "link_noise_rate": 0.0,
+    "sim_hallucination_rate": 0.0,
+    "methods": [
+      "bfs",
+      "ga_astar",
+      "caco_full"
+    ]
+  },
+  {
+    "title": "② 大模型软引导误导（幻觉率 60%）",
+    "desc": "模拟 LLM 自信给出错误方向评分，朴素/软融合被带偏，而分歧门控保持正确方向。",
+    "qid": "T8_0009",
+    "question": "论文《Declarative knowledge acquisition in immersive virtual learning environments》引用的论文《Educational virtual environments: A ten-year review of empirical research (1999–2009)》的作者所在机构分布在哪些国家？",
+    "start_entity": "paper:W1985149490",
+    "start_name": "Declarative knowledge acquisition in immersive virtual learning environments",
+    "bridge_text": "Educational virtual environments: A ten-year review of empirical research (1999–2009)",
+    "answer_type": "Country",
+    "max_hop": 4,
+    "link_noise_rate": 0.2,
+    "sim_hallucination_rate": 0.75,
+    "methods": [
+      "ga_astar_soft",
+      "naive_fusion_astar",
+      "caco_full"
+    ]
+  },
+  {
+    "title": "③ 复合压力与自修正闭环（链接噪声 40% + 幻觉 45%）",
+    "desc": "桥实体链接错误与大模型幻觉并存，观察候选校验拦截与反馈自修正过程。",
+    "qid": "T5_0075",
+    "question": "论文《Deep Learning for Spatio-Temporal Data Mining: A Survey》引用的论文《Reducing the Dimensionality of Data with Neural Networks》的作者来自哪家机构？",
+    "start_entity": "paper:W3088611441",
+    "start_name": "Deep Learning for Spatio-Temporal Data Mining: A Survey",
+    "bridge_text": "Reducing the Dimensionality of Data with Neural Networks",
+    "answer_type": "Institution",
+    "max_hop": 3,
+    "link_noise_rate": 0.4,
+    "sim_hallucination_rate": 0.45,
+    "methods": [
+      "ga_astar_pool",
+      "caco_ablation_no_factcheck",
+      "caco_full"
+    ]
+  }
+]

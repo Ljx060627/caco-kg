@@ -1,0 +1,23 @@
+{
+  "total_items": 1400,
+  "per_pattern": {
+    "T1": 140,
+    "T2": 140,
+    "T3": 140,
+    "T4": 140,
+    "T5": 140,
+    "T6": 140,
+    "T7": 140,
+    "T8": 140,
+    "T9": 140,
+    "T10": 140
+  },
+  "split_sizes": {
+    "train": 831,
+    "val": 286,
+    "test": 283
+  },
+  "avg_gold_set_size": 5.73,
+  "bridge_mention_ratio": 0.5307,
+  "no_entity_leakage": true
+}

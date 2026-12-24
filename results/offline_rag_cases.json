@@ -1,0 +1,133 @@
+{
+  "illustrative_cases": [
+    {
+      "lang": "zh",
+      "qid": "5728d63c4b864d1900164f18",
+      "question": "谁写了诗歌《暴政的假面游行》？",
+      "gold": "珀西·雪莱",
+      "B0_native": "UNKNOWN",
+      "B1_l_only": "该国顶级联赛降级",
+      "M2_no_check": "该国顶级联赛降级",
+      "M3_draft": "该国顶级联赛降级",
+      "M3_final": "UNKNOWN",
+      "M3_revised": true,
+      "M3_draft_check_passed": false,
+      "M3_check_issues": [
+        "low_lexical_support:0.00"
+      ],
+      "M3_abstained": true,
+      "case_type": "abstention_example"
+    },
+    {
+      "lang": "zh",
+      "qid": "5728202c4b864d19001644ed",
+      "question": "哪一群人对奥地利政府进行了革命的公民不服从?",
+      "gold": "匈牙利人",
+      "B0_native": "UNKNOWN",
+      "B1_l_only": "同时还有",
+      "M2_no_check": "同时还有",
+      "M3_draft": "同时还有",
+      "M3_final": "UNKNOWN",
+      "M3_revised": true,
+      "M3_draft_check_passed": false,
+      "M3_check_issues": [
+        "low_lexical_support:0.00"
+      ],
+      "M3_abstained": true,
+      "case_type": "abstention_example"
+    },
+    {
+      "lang": "zh",
+      "qid": "5728e07e3acd2414000e00ec",
+      "question": "哪一种公民不服从的规模更大?",
+      "gold": "革命性的公民不服从",
+      "B0_native": "目前担任丹佛",
+      "B1_l_only": "职业生涯中高",
+      "M2_no_check": "职业生涯中高",
+      "M3_draft": "职业生涯中高",
+      "M3_final": "UNKNOWN",
+      "M3_revised": true,
+      "M3_draft_check_passed": false,
+      "M3_check_issues": [
+        "low_lexical_support:0.00"
+      ],
+      "M3_abstained": true,
+      "case_type": "abstention_example"
+    },
+    {
+      "lang": "zh",
+      "qid": "5727c94bff5b5019007d954b",
+      "question": "2010年杰克逊维尔市的人口是多少?",
+      "gold": "1,345,596",
+      "B0_native": "丹麦人",
+      "B1_l_only": "两次世界冠军",
+      "M2_no_check": "两次世界冠军",
+      "M3_draft": "两次世界冠军",
+      "M3_final": "1,345,596",
+      "M3_revised": true,
+      "M3_draft_check_passed": false,
+      "M3_check_issues": [
+        "low_lexical_support:0.00"
+      ],
+      "M3_abstained": false
+    },
+    {
+      "lang": "zh",
+      "qid": "57300a9a04bcaa1900d77064",
+      "question": "协约国原定何时撤离莱茵兰？",
+      "gold": "1935年",
+      "B0_native": "UNKNOWN",
+      "B1_l_only": "史上首位带领",
+      "M2_no_check": "史上首位带领",
+      "M3_draft": "史上首位带领",
+      "M3_final": "1935",
+      "M3_revised": true,
+      "M3_draft_check_passed": false,
+      "M3_check_issues": [
+        "low_lexical_support:0.50"
+      ],
+      "M3_abstained": false
+    },
+    {
+      "lang": "zh",
+      "qid": "57302700a23a5019007fce8a",
+      "question": "苏丹伊斯兰政体的领导人是谁？",
+      "gold": "哈桑·阿卜杜拉·图拉比",
+      "B0_native": "中两次",
+      "B1_l_only": "代已经开始抵达",
+      "M2_no_check": "代已经开始抵达",
+      "M3_draft": "代已经开始抵达",
+      "M3_final": "哈桑·阿卜杜拉·图拉比的",
+      "M3_revised": true,
+      "M3_draft_check_passed": false,
+      "M3_check_issues": [
+        "low_lexical_support:0.57"
+      ],
+      "M3_abstained": false
+    },
+    {
+      "lang": "zh",
+      "qid": "5730b2ac2461fd1900a9cfb6",
+      "question": "联合卫理公会的教会和社会总委员会在什么时候呼吁所有联合卫理公会教徒在大斋节戒酒？",
+      "gold": "2011年和2012年",
+      "B0_native": "UNKNOWN",
+      "B1_l_only": "入超级碗",
+      "M2_no_check": "入超级碗",
+      "M3_draft": "入超级碗",
+      "M3_final": "2011",
+      "M3_revised": true,
+      "M3_draft_check_passed": false,
+      "M3_check_issues": [
+        "low_lexical_support:0.00"
+      ],
+      "M3_abstained": false
+    }
+  ],
+  "verifier_stats_overall": {
+    "n_m3_total": 1860,
+    "M3_nonfaithful_drafts_total": 560,
+    "M3_nonfaithful_caught_by_checker": 554,
+    "M3_faithful_correct_drafts_total": 33,
+    "M3_faithful_correct_wrongly_blocked": 0
+  }
+}
